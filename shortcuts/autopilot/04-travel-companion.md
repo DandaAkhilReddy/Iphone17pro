@@ -37,4 +37,4 @@
    [5 items specific to this destination that travelers often forget]"
 
 4. **Create Note** — Title: "Travel: [destination]", Folder: "Travel"
-5. **Show Result**
+5. **Show Content**

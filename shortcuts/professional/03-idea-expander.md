@@ -14,4 +14,4 @@
    Idea: [input]"
 3. **Use Model (Pass 2)** — "Now take this developed concept and generate 5 creative variations or pivots that the original person probably hasn't considered. Make them surprising but practical: [Pass 1 output]"
 4. **Create Note** — saves both the developed concept and variations
-5. **Show Result**
+5. **Show Content**

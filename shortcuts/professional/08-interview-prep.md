@@ -26,4 +26,4 @@
    ## Company Research Notes
    [Key facts about [company] to mention in the interview]"
 4. **Create Note** — Title: "Interview Prep: [role] @ [company]"
-5. **Show Result**
+5. **Show Content**

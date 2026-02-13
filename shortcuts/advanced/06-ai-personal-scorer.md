@@ -5,7 +5,7 @@
 
 ## Actions Flow
 
-1. **Receive Input** — Text from Share Sheet
+1. **Enable Share Sheet Input** — Tap ⓘ (info icon) at the bottom → toggle 'Show in Share Sheet' ON → select input types → Done. This creates the **Shortcut Input** variable automatically.
 2. **Use Model** — Output format: **Dictionary**
    - Prompt: "Analyze this text and return a JSON object with: clarity (number 1-10), tone (one of: formal, casual, aggressive, neutral), grammar_issues (number), suggested_improvement (text with specific fix)"
 3. **Get Dictionary Value** — get "clarity"
@@ -16,7 +16,7 @@
 5. **If** tone = "aggressive"
    - **Show Alert** — "Warning: Your text has an aggressive tone. Consider softening it before sending."
 6. **Otherwise**
-   - **Show Result** — "Score: [clarity]/10 | Tone: [tone] | Grammar issues: [count]"
+   - **Show Content** — "Score: [clarity]/10 | Tone: [tone] | Grammar issues: [count]"
 
 ## Tips
 - Use Dictionary output format — it's incredibly powerful for structured responses

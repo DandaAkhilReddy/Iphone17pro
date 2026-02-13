@@ -5,7 +5,7 @@
 **Best for**: Quick reviews on-the-go from your phone
 
 ## Actions
-1. **Receive Input** — Text from Share Sheet (code)
+1. **Receive Input** — Text from Share Sheet (code). Tap ⓘ → toggle 'Show in Share Sheet' ON
 2. **Use Model** (Private Cloud Compute — needs reasoning power) — "Review this code thoroughly:
 
    ## Bugs
@@ -26,4 +26,4 @@
    Code to review:
    [Shortcut Input]"
 3. **Create Note** — Title: "Code Review - [Current Date]"
-4. **Show Result**
+4. **Show Content**

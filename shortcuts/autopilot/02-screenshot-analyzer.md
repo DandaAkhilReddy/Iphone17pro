@@ -5,7 +5,7 @@
 
 ## Actions Flow
 
-1. **Receive Input** — Image from Share Sheet
+1. **Receive Input** — Image from Share Sheet. Tap ⓘ → toggle 'Show in Share Sheet' ON
 2. **Use Model** — Prompt:
    "Analyze this screenshot. Do ALL of the following that apply:
 
@@ -17,7 +17,7 @@
 
    Be thorough but concise."
 3. **Copy to Clipboard**
-4. **Show Result**
+4. **Show Content**
 
 ## Use Cases
 - Screenshot an error message → instant fix suggestions

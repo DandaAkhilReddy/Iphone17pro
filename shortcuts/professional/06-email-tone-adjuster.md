@@ -4,7 +4,7 @@
 **Trigger**: Share Sheet
 
 ## Actions
-1. **Receive Input** — Text from Share Sheet (your email draft)
+1. **Receive Input** — Text from Share Sheet (your email draft). Tap ⓘ → toggle 'Show in Share Sheet' ON
 2. **Choose from Menu** — "What tone?"
    - Professional
    - Friendly
@@ -19,7 +19,7 @@
 
    Original email: [Shortcut Input]"
 4. **Copy to Clipboard**
-5. **Show Result** — displays rewritten email
+5. **Show Content** — displays rewritten email
 
 ## Tips
 - "Diplomatic" is great for sensitive topics or when you disagree with someone senior

@@ -5,7 +5,7 @@
 
 ## Actions Flow
 
-1. **Take Photo** (or receive from Share Sheet)
+1. **Take Photo** (or receive from Share Sheet — Tap ⓘ → toggle 'Show in Share Sheet' ON)
 2. **Use Model** — Output format: **Dictionary**
    - Prompt: "Extract from this restaurant bill:
      {
@@ -35,7 +35,7 @@
 
    Please pay [per_person]"
 7. **Copy to Clipboard**
-8. **Show Result**
+8. **Show Content**
 
 ## Tips
 - Works with Indian restaurant bills (INR, GST, service charges)

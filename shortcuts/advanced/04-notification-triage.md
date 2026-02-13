@@ -5,7 +5,7 @@
 
 ## Actions Flow
 
-1. **Receive Input** — text from notification/Share Sheet
+1. **Enable Share Sheet Input** — Tap ⓘ (info icon) at the bottom → toggle 'Show in Share Sheet' ON → select input types → Done. This creates the **Shortcut Input** variable automatically.
 2. **Use Model** (On-Device, fast) — "Classify this message as exactly one of: URGENT, REPLY_NEEDED, or INFORMATIONAL. Return only the single word classification."
    - Output format: **Text**
 3. **If** result contains "URGENT"

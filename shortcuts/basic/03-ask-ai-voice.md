@@ -8,7 +8,7 @@
 
 ## Prerequisites
 
-- iPhone running iOS 18.1 or later
+- iPhone running iOS 26 or later
 - Apple Intelligence enabled (Settings -> Apple Intelligence & Siri -> Apple Intelligence -> On)
 - Shortcuts app installed (comes pre-installed)
 - Microphone access enabled for Shortcuts (Settings -> Privacy & Security -> Microphone -> Shortcuts)
@@ -47,18 +47,17 @@
 
 1. Tap **"+"** to add another action
 2. Search for **"Use Model"**
-3. Select the **"Use Model"** action
-4. Configure:
-   - **Model**: Choose based on your needs:
-     - **On-Device**: Fastest response (1-3 seconds), works offline, completely private. Best for simple questions.
-     - **Private Cloud Compute**: More capable, handles complex reasoning and longer answers. Requires internet. Data is processed securely on Apple servers and never stored.
-   - **Prompt**: Tap the prompt field and type:
-     ```
-     Answer this question concisely and helpfully:
-     ```
-   - After the prompt text, tap to place your cursor, then select **"Dictated Text"** from the variable suggestions above the keyboard (this links to the output of Action 1)
+3. Select the **"Use Model"** action -- choose from:
+   - **On-Device** -- fastest response (1-3 seconds), works offline, completely private. Best for simple questions.
+   - **Cloud** (Private Cloud Compute) -- more capable, handles complex reasoning and longer answers. Requires internet.
+   - **ChatGPT** -- most powerful, complex analysis. Requires internet.
+4. In the prompt field, type:
+   ```
+   Answer this question concisely and helpfully:
+   ```
+5. After the prompt text, tap to place your cursor, then select **"Dictated Text"** from the variable suggestions above the keyboard (this links to the output of Action 1)
 
-> [SCREENSHOT PLACEHOLDER: The "Use Model" action configured with the prompt text and the blue "Dictated Text" variable pill at the end. Model selector showing "On-Device" or "Private Cloud Compute" options.]
+> [SCREENSHOT PLACEHOLDER: The "Use Model" action configured with the prompt text and the blue "Dictated Text" variable pill at the end. Model selector showing the available options.]
 
 **What this does**: Takes your spoken question (now converted to text) and sends it to Apple Intelligence for processing. The AI generates a helpful answer.
 
@@ -69,14 +68,14 @@
 1. Tap **"+"** to add another action
 2. Search for **"Speak"**
 3. Select **"Speak Text"** from the results
-4. In the content field, select the output variable from the **Use Model** action (appears as a blue pill)
+4. In the content field, select the **Response** variable from the Use Model action (appears as a blue pill)
 5. Tap the **disclosure arrow** (>) on the Speak Text action to reveal additional settings:
    - **Rate**: Set to **0.5** (this is slightly slower than default, making the spoken response clearer and easier to understand)
    - **Pitch**: Leave at default (1.0) or adjust to your preference
    - **Language**: Select **English** (or your preferred language)
    - **Voice**: The system default voice works well; you can change it if you prefer a specific Siri voice
 
-> [SCREENSHOT PLACEHOLDER: The "Speak Text" action with the Use Model output variable. The expanded settings showing Rate at 0.5, Pitch at 1.0, and Language set to English.]
+> [SCREENSHOT PLACEHOLDER: The "Speak Text" action with the Response variable. The expanded settings showing Rate at 0.5, Pitch at 1.0, and Language set to English.]
 
 **What this does**: Reads the AI's answer out loud using the device's text-to-speech engine. You hear the answer without needing to look at your phone.
 
@@ -98,9 +97,9 @@ Your finished shortcut should look like this from top to bottom:
 1. Dictate Text
    Stop Listening: After Pause
 2. Use Model
-   Model: On-Device (or Private Cloud Compute)
+   Model: On-Device (or Cloud / ChatGPT)
    Prompt: "Answer this question concisely and helpfully: [Dictated Text]"
-3. Speak Text [Use Model Result]
+3. Speak Text [Response]
    Rate: 0.5
    Language: English
 ```
@@ -111,9 +110,9 @@ Your finished shortcut should look like this from top to bottom:
 
 The real power of this shortcut is how you trigger it. Set it up so you can ask AI a question without ever opening an app.
 
-### Option A: Action Button (iPhone 15 Pro / 16 series)
+### Option A: Action Button (iPhone 15 Pro / 16 / 17 Pro series)
 
-The Action Button is the physical button on the left side of iPhone 15 Pro, 15 Pro Max, and all iPhone 16 models.
+The Action Button is the physical button on the left side of iPhone 15 Pro, 15 Pro Max, all iPhone 16 models, and iPhone 17 Pro.
 
 1. Open **Settings**
 2. Tap **Action Button** (or search for it)
@@ -211,11 +210,11 @@ Add a dedicated icon to your Home Screen.
 
 ### Add a Visual Response Too
 
-If you also want to SEE the answer (not just hear it), add a **"Show Result"** action after Speak Text:
+If you also want to SEE the answer (not just hear it), add a **"Show Content"** action after Speak Text:
 
 1. Tap **"+"** after the Speak Text action
-2. Search for **"Show Result"**
-3. Pass the Use Model output
+2. Search for **"Show Content"**
+3. Select the **Response** variable from Use Model
 4. Now the shortcut speaks AND displays the answer
 
 ### Change the AI's Personality
@@ -249,7 +248,7 @@ To ask multiple questions in a row:
 | Speak Text voice sounds robotic      | Go to Settings -> Accessibility -> Spoken Content -> Voices and download a premium voice |
 | Action Button not working            | Ensure you are pressing and HOLDING (not just tapping). Check Settings -> Action Button. |
 | Back Tap too sensitive               | Switch from Double Tap to Triple Tap to avoid accidental triggers          |
-| Shortcut runs slowly                 | Switch model from Private Cloud Compute to On-Device for faster responses  |
+| Shortcut runs slowly                 | Switch model from Cloud to On-Device for faster responses                  |
 
 ---
 

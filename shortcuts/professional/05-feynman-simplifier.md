@@ -21,4 +21,4 @@
    ## One-Line Summary
    [The concept in one memorable sentence]"
 3. **Create Note** — Title: "Learn: [concept]", Folder: "AI Learning"
-4. **Show Result**
+4. **Show Content**

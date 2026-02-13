@@ -8,7 +8,7 @@
 
 ## Prerequisites
 
-- iPhone running iOS 18.1 or later
+- iPhone running iOS 26 or later
 - Apple Intelligence enabled (Settings -> Apple Intelligence & Siri -> Apple Intelligence -> On)
 - Shortcuts app installed (comes pre-installed)
 
@@ -27,33 +27,34 @@
 
 ---
 
-### Step 2: Add Action 1 -- Receive Input from Share Sheet
+### Step 2: Enable Share Sheet Access
 
-1. Tap **"Add Action"**
-2. Search for **"Receive"**
-3. Select **"Receive [input] from [Share Sheet]"**
-4. Tap the blue **"input"** word in the action
-5. Check **Text** (this is the type of content the shortcut will accept)
-6. Tap **Done**
+1. Tap the **ⓘ** (info icon) at the bottom of the shortcut editor
+2. Toggle **"Show in Share Sheet"** ON
+3. Tap **"Share Sheet Types"** (appears after enabling the toggle)
+4. Check **Text** (this is the type of content the shortcut will accept)
+5. Tap **Done**
 
-> [SCREENSHOT PLACEHOLDER: The "Receive input from Share Sheet" action added to the shortcut, with the input type set to "Text".]
+> [SCREENSHOT PLACEHOLDER: The shortcut info panel with "Show in Share Sheet" toggled ON, and "Text" selected under Share Sheet Types.]
 
-**What this does**: Accepts any text you share from Safari, Messages, Notes, Mail, or any other app.
+**What this does**: Enables the shortcut to appear in the Share Sheet when you share text from any app. It also creates a **Shortcut Input** variable automatically -- this variable holds the text you share.
 
 ---
 
-### Step 3: Add Action 2 -- Use Model (Apple Intelligence)
+### Step 3: Add Action 1 -- Use Model (Apple Intelligence)
 
-1. Tap **"+"** to add another action
+1. Tap **"Add Action"**
 2. Search for **"Use Model"**
-3. Select the **"Use Model"** action
-4. Configure:
-   - **Model**: **On-Device** (works offline, fast, private)
-   - **Prompt**: Tap the prompt field and type:
-     ```
-     Translate the following text to Telugu. Provide only the translation, nothing else:
-     ```
-   - After the prompt text, tap to place your cursor, then select **"Shortcut Input"** from the variable suggestions above the keyboard
+3. Select the **"Use Model"** action -- choose from:
+   - **On-Device** -- works offline, fast, private (recommended)
+   - **Cloud** (Private Cloud Compute) -- more powerful for complex translations
+   - **ChatGPT** -- most powerful, handles rare languages best
+4. Select **On-Device**
+5. In the prompt field, type:
+   ```
+   Translate the following text to Telugu. Provide only the translation, nothing else:
+   ```
+6. After the prompt text, tap to place your cursor, then select **"Shortcut Input"** from the variable suggestions above the keyboard
 
 > [SCREENSHOT PLACEHOLDER: The "Use Model" action with the prompt "Translate the following text to Telugu. Provide only the translation, nothing else:" followed by the blue "Shortcut Input" variable pill. Model set to "On-Device".]
 
@@ -61,45 +62,33 @@
 
 ---
 
-### Step 4: Add Action 3 -- Copy to Clipboard
+### Step 4: Add Action 2 -- Copy to Clipboard
 
 1. Tap **"+"** to add another action
 2. Search for **"Copy to Clipboard"**
 3. Select **"Copy to Clipboard"**
-4. In the content field, select the output variable from the **Use Model** action (appears as a blue pill)
+4. In the content field, select the **Response** variable from the Use Model action (appears as a blue pill)
 
-> [SCREENSHOT PLACEHOLDER: The "Copy to Clipboard" action with the Use Model result variable inserted.]
+> [SCREENSHOT PLACEHOLDER: The "Copy to Clipboard" action with the Response variable inserted.]
 
 **What this does**: Automatically copies the translation to your clipboard so you can immediately paste it into a text field, message, or document without any extra steps.
 
 ---
 
-### Step 5: Add Action 4 -- Show Result
+### Step 5: Add Action 3 -- Show Content
 
 1. Tap **"+"** to add another action
-2. Search for **"Show Result"**
-3. Select **"Show Result"**
-4. In the result field, select the output variable from the **Use Model** action
+2. Search for **"Show Content"**
+3. Select **"Show Content"**
+4. In the content field, select the **Response** variable from the Use Model action
 
-> [SCREENSHOT PLACEHOLDER: The "Show Result" action displaying the Use Model output variable.]
+> [SCREENSHOT PLACEHOLDER: The "Show Content" action displaying the Response variable.]
 
 **What this does**: Displays the translation on screen in a popup so you can read it immediately.
 
 ---
 
-### Step 6: Enable Share Sheet Access
-
-1. Tap the **information button** (the **i** icon in a circle) at the bottom of the shortcut editor
-2. Toggle ON **"Show in Share Sheet"**
-3. Tap **"Share Sheet Types"**
-4. Check **Text**
-5. Tap **Done**
-
-> [SCREENSHOT PLACEHOLDER: The shortcut info panel with "Show in Share Sheet" enabled and "Text" selected under Share Sheet Types.]
-
----
-
-### Step 7: Save and Test
+### Step 6: Save and Test
 
 1. Tap **Done** in the top-right corner to save
 
@@ -123,16 +112,16 @@
 Your finished shortcut should look like this from top to bottom:
 
 ```
-1. Receive [Text] from [Share Sheet]
-2. Use Model
+  (Share Sheet enabled via ⓘ → "Show in Share Sheet" ON)
+1. Use Model
    Model: On-Device
    Prompt: "Translate the following text to Telugu. Provide
             only the translation, nothing else: [Shortcut Input]"
-3. Copy to Clipboard [Use Model Result]
-4. Show Result [Use Model Result]
+2. Copy to Clipboard [Response]
+3. Show Content [Response]
 ```
 
-> [SCREENSHOT PLACEHOLDER: The complete shortcut with all four actions visible in the editor, stacked vertically.]
+> [SCREENSHOT PLACEHOLDER: The complete shortcut with all three actions visible in the editor, stacked vertically.]
 
 ---
 
@@ -150,15 +139,14 @@ The version above translates to one fixed language (Telugu). To change the langu
 
 This version lets you choose the target language each time you run the shortcut.
 
-**Replace Steps 2-3 with the following:**
+**Replace the Use Model action with the following:**
 
-#### Action 2: Choose from Menu
+#### Action 1: Choose from Menu
 
-1. Delete or skip the original Use Model action for now
-2. Search for **"Choose from Menu"**
-3. Select **"Choose from Menu"**
-4. Tap **"Prompt"** and type: **"Translate to:"**
-5. Add menu options by tapping each option field:
+1. Search for **"Choose from Menu"**
+2. Select **"Choose from Menu"**
+3. Tap **"Prompt"** and type: **"Translate to:"**
+4. Add menu options by tapping each option field:
    - Option 1: **Telugu**
    - Option 2: **Hindi**
    - Option 3: **Spanish**
@@ -195,7 +183,7 @@ Translate the following text to Spanish. Provide only the translation, nothing e
 
 > [SCREENSHOT PLACEHOLDER: The expanded menu branches showing a Use Model action inside the "Telugu" branch with the appropriate prompt.]
 
-4. After the **"End Menu"** marker, add **Copy to Clipboard** and **Show Result** as before, using the output from whichever branch ran.
+4. After the **"End Menu"** marker, add **Copy to Clipboard** and **Show Content** as before, using the **Response** variable from whichever branch ran.
 
 **How it works when you run it**: You share text -> a popup asks "Translate to:" with your language options -> you tap one -> AI translates -> result shown and copied.
 
@@ -227,12 +215,13 @@ The Apple Intelligence on-device model supports many languages. Here are some co
 
 | Problem                                 | Solution                                                                  |
 |-----------------------------------------|---------------------------------------------------------------------------|
-| Translation is inaccurate or partial     | Switch from On-Device to **Private Cloud Compute** for better quality     |
+| Translation is inaccurate or partial     | Switch from On-Device to **Cloud** (Private Cloud Compute) for better quality |
 | Output includes extra explanation        | Make sure your prompt says "Provide only the translation, nothing else"   |
-| Shortcut not showing in Share Sheet      | Check info panel: "Show in Share Sheet" must be ON, "Text" must be checked|
-| "Use Model" action is missing            | Requires iOS 18.1+ with Apple Intelligence enabled                        |
-| Translation of long text is cut off      | Break text into smaller chunks, or use Private Cloud Compute model        |
+| Shortcut not showing in Share Sheet      | Tap ⓘ and verify "Show in Share Sheet" is ON, and "Text" is checked       |
+| "Use Model" action is missing            | Requires iOS 26 with Apple Intelligence enabled                           |
+| Translation of long text is cut off      | Break text into smaller chunks, or use the Cloud model                    |
 | Menu branches not working (multi-lang)   | Ensure each branch has its own complete Use Model action                  |
+| "Shortcut Input" variable not showing    | Make sure "Show in Share Sheet" is enabled via ⓘ first                    |
 
 ---
 
@@ -240,6 +229,6 @@ The Apple Intelligence on-device model supports many languages. Here are some co
 
 - **Works offline**: The On-Device model does not require an internet connection, making this perfect for travel
 - **Speed**: On-Device translations typically complete in 2-3 seconds
-- **For better translation quality** of long paragraphs, technical content, or rare languages, switch the model from On-Device to **Private Cloud Compute** -- this sends data to Apple's secure cloud servers for more powerful processing
+- **For better translation quality** of long paragraphs, technical content, or rare languages, switch the model from On-Device to **Cloud** (Private Cloud Compute) -- this sends data to Apple's secure cloud servers for more powerful processing
 - **Quick paste workflow**: Since Copy to Clipboard is included, you can share text, get the translation, then immediately paste it into a reply -- great for messaging apps
 - **Pair with the AI Rewrite shortcut**: Translate first, then run AI Rewrite on the translation to polish the tone

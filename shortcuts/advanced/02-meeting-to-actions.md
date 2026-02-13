@@ -8,7 +8,7 @@
 1. **Dictate Text** — record meeting notes by speaking
 2. **Use Model** — "Transcribe and extract action items with deadlines. Format each as: TASK: [description] | DUE: [date] | ASSIGNEE: [person]"
 3. **Split Text** — Split by newline to get individual items
-4. **Repeat with Each**
+4. **Repeat with Each Item**
    - **Use Model** — "Extract just the task description from: [Repeat Item]"
    - **Add New Reminder** — title: extracted task, due date: extracted date, list: "Meeting Actions"
 5. **Show Notification** — "Created [count] action items from meeting"

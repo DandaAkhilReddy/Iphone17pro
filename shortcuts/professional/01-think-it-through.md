@@ -25,4 +25,4 @@
    ## Recommendation
    [Clear recommended approach with reasoning]"
 3. **Create Note** — Title: "Decision: [input excerpt]", Folder: "AI Decisions"
-4. **Show Result**
+4. **Show Content**

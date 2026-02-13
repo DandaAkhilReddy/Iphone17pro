@@ -157,13 +157,14 @@ The **"Use Model"** action in Shortcuts -- this is the single most powerful AI t
 
 | Step | Action | Configuration |
 |------|--------|---------------|
-| 1 | **Receive input from Share Sheet** | Input type: **Text** |
+| 1 | **ⓘ Share Sheet Setup** | Tap ⓘ (info icon) at the bottom of the shortcut editor → toggle **'Show in Share Sheet'** ON → select input type: **Text** → Done. This creates the **Shortcut Input** variable automatically. |
 | 2 | **Use Model** | Tier: **On-Device** |
 | 3 | *(Set the prompt)* | `Rewrite this text to be clearer and more professional: [Shortcut Input]` |
-| 4 | **Show Result** | Display the AI output |
+| 4 | **Show Content** | Display the AI output |
 
-5. Tap the shortcut settings (top of screen) and enable **"Show in Share Sheet"**.
-6. Save the shortcut.
+5. Save the shortcut.
+
+> **Writing Tools alternative**: Instead of a full shortcut, you can select text in any app, tap the Writing Tools menu (sparkle icon), and use the built-in **Rewrite** action for quick rewrites — no shortcut needed.
 
 **How to use it:**
 
@@ -187,13 +188,12 @@ The **"Use Model"** action in Shortcuts -- this is the single most powerful AI t
 
 | Step | Action | Configuration |
 |------|--------|---------------|
-| 1 | **Receive input from Share Sheet** | Input type: **Text** |
+| 1 | **ⓘ Share Sheet Setup** | Tap ⓘ (info icon) at the bottom of the shortcut editor → toggle **'Show in Share Sheet'** ON → select input type: **Text** → Done. This creates the **Shortcut Input** variable automatically. |
 | 2 | **Use Model** | Tier: **On-Device** |
 | 3 | *(Set the prompt)* | `Translate the following text to Telugu: [Shortcut Input]` |
-| 4 | **Show Result** | Display the translation |
+| 4 | **Show Content** | Display the translation |
 
-4. Enable **"Show in Share Sheet"** in shortcut settings.
-5. Save.
+4. Save.
 
 > **Tip**: Change "Telugu" to any language you need. You can also make this dynamic by adding a **"Choose from Menu"** action at the start that lets you pick the target language each time (English, Telugu, Hindi, Spanish, etc.).
 
@@ -237,14 +237,15 @@ The **"Use Model"** action in Shortcuts -- this is the single most powerful AI t
 
 | Step | Action | Configuration |
 |------|--------|---------------|
-| 1 | **Receive input from Share Sheet** | Input types: **Text, URLs, Articles** |
+| 1 | **ⓘ Share Sheet Setup** | Tap ⓘ (info icon) at the bottom of the shortcut editor → toggle **'Show in Share Sheet'** ON → select input types: **Text, URLs, Articles** → Done. This creates the **Shortcut Input** variable automatically. |
 | 2 | *(If URL)* | **Get Contents of URL** -- extracts the article text |
 | 3 | **Use Model** | Tier: On-Device or Private Cloud Compute |
 | 4 | *(Set the prompt)* | `Summarize this in exactly 3 concise bullet points. Focus on the key takeaways: [input]` |
-| 5 | **Show Result** | Display the summary |
+| 5 | **Show Content** | Display the summary |
 
-4. Enable **"Show in Share Sheet"** in shortcut settings.
-5. Save.
+4. Save.
+
+> **Writing Tools alternative**: For text content, you can also select the text and use the built-in **Summarize** Writing Tool (sparkle icon → Summarize) for a quick summary without needing this shortcut.
 
 **Use cases:**
 
@@ -379,7 +380,7 @@ A pipeline sends data through multiple AI steps, where each step refines or tran
 
 | Step | Action | Details |
 |------|--------|---------|
-| 1 | **Receive input from Share Sheet** | Input: Text (the email body) |
+| 1 | **ⓘ Share Sheet Setup** | Tap ⓘ (info icon) at the bottom → toggle **'Show in Share Sheet'** ON → select input type: **Text** (the email body) → Done. Creates the **Shortcut Input** variable. |
 | 2 | **Use Model** (AI Call 1) | Prompt: `Analyze this email. What is the sender's tone (friendly/formal/urgent/frustrated)? What do they want? Reply in this format: TONE: [tone] INTENT: [what they want]` Input: [Shortcut Input] |
 | 3 | **Choose from Menu** | Title: "How should I reply?" Options: **Agree**, **Decline Politely**, **Ask for More Info**, **Delegate** |
 | 4 | **Use Model** (AI Call 2) | Prompt: `Write a professional email reply. Original email analysis: [AI Call 1 output]. My chosen strategy: [Menu choice]. Keep it concise (under 100 words). Match appropriate formality.` |
@@ -401,7 +402,7 @@ A pipeline sends data through multiple AI steps, where each step refines or tran
 | 1 | **Dictate Text** | Speak your meeting notes freely |
 | 2 | **Use Model** (AI Call 1) | Prompt: `Extract all action items from these meeting notes. For each, provide: TASK: [description] DUE: [date if mentioned, otherwise "No date"] PERSON: [who is responsible, or "Me"]` |
 | 3 | **Split Text** | Split by line breaks |
-| 4 | **Repeat with Each** | For each action item: |
+| 4 | **Repeat with Each Item** | For each action item: |
 | 4a | **Add New Reminder** | Title: the task, Due Date: extracted date, List: "Meeting Actions" |
 | 5 | **Show Notification** | "[count] action items added to Reminders" |
 
@@ -415,7 +416,7 @@ A pipeline sends data through multiple AI steps, where each step refines or tran
 
 | Step | Action | Details |
 |------|--------|---------|
-| 1 | **Receive input from Share Sheet** | Input: Images |
+| 1 | **ⓘ Share Sheet Setup** | Tap ⓘ (info icon) at the bottom → toggle **'Show in Share Sheet'** ON → select input type: **Images** → Done. Creates the **Shortcut Input** variable. |
 | 2 | **Use Model** | Prompt: `Describe this image in detail. Include: what you see, any text visible, context or setting, and anything notable.` Input: [Image] |
 | 3 | **Create Note** | Title: "AI Photo Analysis - [Current Date]", Body: AI description + the original photo |
 
@@ -433,7 +434,7 @@ Make shortcuts that think and decide what to do based on AI analysis.
 
 | Step | Action | Details |
 |------|--------|---------|
-| 1 | **Receive input** | The message text |
+| 1 | **Receive Shortcut Input** | The message text (passed from automation or another shortcut) |
 | 2 | **Use Model** | Output format: **Text**. Prompt: `Classify this message into exactly one category. Reply with ONLY the category name: URGENT - needs immediate response REPLY_NEEDED - should reply within a few hours INFORMATIONAL - no reply needed Message: [input]` |
 | 3 | **If** AI output **contains** "URGENT" | **Show Alert** with the message + vibrate + play sound |
 | 4 | **Otherwise If** contains "REPLY_NEEDED" | **Add to Reminders** -- "Reply to: [sender]" with 2-hour due date |
@@ -449,10 +450,10 @@ Make shortcuts that think and decide what to do based on AI analysis.
 
 | Step | Action | Details |
 |------|--------|---------|
-| 1 | **Receive text from Share Sheet** | Any selected text |
+| 1 | **ⓘ Share Sheet Setup** | Tap ⓘ (info icon) at the bottom → toggle **'Show in Share Sheet'** ON → select input type: **Text** → Done. Creates the **Shortcut Input** variable. |
 | 2 | **Use Model** (AI Call 1) | Output: **Text**. Prompt: `What language is this text written in? Reply with ONLY the language name (e.g., "Spanish", "Japanese", "Hindi"): [input]` |
 | 3 | **Use Model** (AI Call 2) | Prompt: `Translate the following [detected language] text to English. Provide only the translation: [original input]` |
-| 4 | **Show Result** | "Detected: [language]\n\nTranslation: [result]" |
+| 4 | **Show Content** | "Detected: [language]\n\nTranslation: [result]" |
 
 ---
 
@@ -581,7 +582,7 @@ iOS 26's "Use Model" action supports **6 output formats**. Choosing the right on
 
 | Step | Action | Details |
 |------|--------|---------|
-| 1 | **Receive text** | Your draft text |
+| 1 | **Receive Shortcut Input** | Your draft text (via Share Sheet or another shortcut) |
 | 2 | **Use Model** | Output: **Dictionary**. Prompt: `Score this text and return a JSON dictionary with these keys: "clarity" (1-10), "tone" ("professional"/"casual"/"aggressive"/"unclear"), "grammar_issues" (number of issues found), "suggestion" (one-line improvement tip)` |
 | 3 | **Get Dictionary Value** | Key: "clarity" |
 | 4 | **If** clarity < 7 | Run AI Rewrite automatically on the text |
@@ -623,7 +624,7 @@ iOS 26's "Use Model" action supports **6 output formats**. Choosing the right on
 |------|--------|---------|
 | 1 | **Ask for Input** | Prompt: "What decision are you facing?" |
 | 2 | **Use Model** | Prompt: `I need to make a decision: [input]. Analyze this thoroughly: 1. **PROS** (3-5 advantages) 2. **CONS** (3-5 disadvantages) 3. **BLIND SPOTS** (2-3 things I might not be considering) 4. **RECOMMENDATION** (your best advice in 2 sentences) Be direct and practical.` |
-| 3 | **Show Result** | Display the analysis |
+| 3 | **Show Content** | Display the analysis |
 | 4 | *(Optional)* **Copy to Clipboard** | For saving to Notes later |
 
 **Trigger**: "Hey Siri, Think It Through"
@@ -640,7 +641,7 @@ iOS 26's "Use Model" action supports **6 output formats**. Choosing the right on
 |------|--------|---------|
 | 1 | **Ask for Input** | Prompt: "What idea or plan should I stress-test?" |
 | 2 | **Use Model** | Prompt: `Act as a brutally honest critic. I'm going to share an idea and I need you to: 1. Find **5 weaknesses or flaws** in this idea 2. For each weakness, suggest a **specific fix** 3. Give a final **verdict**: Is this idea worth pursuing after fixes? Idea: [input] Be tough but constructive.` |
-| 3 | **Show Result** | Display the critique |
+| 3 | **Show Content** | Display the critique |
 
 ---
 
@@ -655,7 +656,7 @@ iOS 26's "Use Model" action supports **6 output formats**. Choosing the right on
 | 1 | **Ask for Input** | Prompt: "What is your idea or concept?" |
 | 2 | **Use Model** (AI Call 1 -- Develop) | Prompt: `Take this initial idea and develop it fully: [input]. Flesh out the concept: Who is it for? How would it work? What makes it unique? What's the core value proposition? Write 3-4 detailed paragraphs.` |
 | 3 | **Use Model** (AI Call 2 -- Expand) | Prompt: `Now take this developed concept and generate creative variations: [AI Call 1 output]. Provide: 1. **3 unexpected variations** (twist the idea in surprising directions) 2. **2 combination ideas** (merge it with unrelated fields) 3. **1 "10x version"** (make it 10 times more ambitious) Be creative and specific.` |
-| 4 | **Show Result** | Display both the developed concept and variations |
+| 4 | **Show Content** | Display both the developed concept and variations |
 
 ---
 
@@ -671,7 +672,7 @@ iOS 26's "Use Model" action supports **6 output formats**. Choosing the right on
 | 2 | **Ask for Input** | "Rate your day 1-10 and share one highlight and one challenge." |
 | 3 | **Use Model** | Prompt: `Based on this daily reflection: [input]. Provide: 1. **Acknowledgment** -- validate what went well (1 sentence) 2. **Insight** -- what can be learned from the challenge (1 sentence) 3. **Tomorrow's Focus** -- one specific thing to focus on tomorrow (1 sentence) 4. **Pattern Check** -- ask one question that helps identify recurring patterns Keep it warm, supportive, and concise.` |
 | 4 | **Create Note** | Folder: "Journal", Title: "Reflection - [Current Date]", Body: User input + AI reflection |
-| 5 | **Show Result** | Display the AI reflection |
+| 5 | **Show Content** | Display the AI reflection |
 
 ---
 
@@ -685,7 +686,7 @@ iOS 26's "Use Model" action supports **6 output formats**. Choosing the right on
 |------|--------|---------|
 | 1 | **Ask for Input** | Prompt: "What concept do you want to understand?" |
 | 2 | **Use Model** | Prompt: `Explain this concept using the Feynman Technique: [input]. Provide two explanations: **SIMPLE (Age 12):** Explain it like I'm 12 years old. Use everyday analogies, no jargon. Make it vivid and memorable. **ADVANCED (College Level):** Now explain it at a college level with proper terminology, nuances, and how it connects to related concepts. **TEST YOURSELF:** - 3 questions to check understanding (increasing difficulty) - 1 real-world application example` |
-| 3 | **Show Result** | Display the full explanation |
+| 3 | **Show Content** | Display the full explanation |
 
 ---
 
@@ -699,11 +700,13 @@ iOS 26's "Use Model" action supports **6 output formats**. Choosing the right on
 
 | Step | Action | Details |
 |------|--------|---------|
-| 1 | **Receive text from Share Sheet** | The email draft |
+| 1 | **ⓘ Share Sheet Setup** | Tap ⓘ (info icon) at the bottom → toggle **'Show in Share Sheet'** ON → select input type: **Text** (the email draft) → Done. Creates the **Shortcut Input** variable. |
 | 2 | **Choose from Menu** | Title: "Choose tone". Options: **Professional**, **Friendly**, **Assertive**, **Diplomatic**, **Casual** |
 | 3 | **Use Model** | Prompt: `Rewrite this email in a [chosen tone] tone. Keep the same meaning and key information but adjust the language, word choice, and style to match the tone perfectly. Original email: [input]` |
 | 4 | **Copy to Clipboard** | Ready to paste |
 | 5 | **Show Notification** | "[Tone] version copied!" |
+
+> **Writing Tools alternative**: For quick tone adjustments, select your email text and use the built-in Writing Tools (sparkle icon): **Rewrite** adjusts tone to Professional, **Friendly**, or **Concise** directly in any text field — no shortcut needed.
 
 ---
 
@@ -715,9 +718,9 @@ iOS 26's "Use Model" action supports **6 output formats**. Choosing the right on
 
 | Step | Action | Details |
 |------|--------|---------|
-| 1 | **Receive text from Share Sheet** | The code to review |
+| 1 | **ⓘ Share Sheet Setup** | Tap ⓘ (info icon) at the bottom → toggle **'Show in Share Sheet'** ON → select input type: **Text** (the code to review) → Done. Creates the **Shortcut Input** variable. |
 | 2 | **Use Model** | Use **ChatGPT (GPT-5)** tier for best results. Prompt: `Review this code thoroughly. For each issue found, use this format: [SEVERITY: Critical/High/Medium/Low] ISSUE: [description] LINE: [approximate location] FIX: [specific fix] Check for: 1. Bugs and logic errors 2. Security vulnerabilities 3. Performance problems 4. Code style issues End with an overall quality score (1-10) and top 3 priorities.` |
-| 3 | **Show Result** | Display the code review |
+| 3 | **Show Content** | Display the code review |
 
 ---
 
@@ -732,7 +735,7 @@ iOS 26's "Use Model" action supports **6 output formats**. Choosing the right on
 | 1 | **Ask for Input** | "What role and company? (e.g., 'Software Engineer at Google')" |
 | 2 | **Use Model** | Prompt: `Prepare me for an interview for: [input]. Generate: **10 LIKELY QUESTIONS:** [10 technical and behavioral questions they would probably ask] **3 STAR BEHAVIORAL PROMPTS:** [3 behavioral questions with STAR format templates: Situation, Task, Action, Result] **2 QUESTIONS TO ASK THEM:** [2 impressive questions that show research and genuine interest] **ELEVATOR PITCH:** [A 30-second pitch for why I am the right fit -- fill in blanks for me to customize] Make everything specific to the role and company, not generic.` |
 | 3 | **Create Note** | Title: "Interview Prep - [input] - [Date]" |
-| 4 | **Show Result** | Display the prep kit |
+| 4 | **Show Content** | Display the prep kit |
 
 ---
 
@@ -747,7 +750,7 @@ iOS 26's "Use Model" action supports **6 output formats**. Choosing the right on
 | 1 | **Ask for Input** | "What do you want to post about?" |
 | 2 | **Use Model** | Prompt: `Write a LinkedIn post about: [input]. Use the hook-story-lesson format: 1. **HOOK** (first line that stops scrolling -- bold, surprising, or contrarian) 2. **STORY** (brief personal anecdote or observation, 3-5 short paragraphs) 3. **LESSON** (clear takeaway, actionable insight) 4. **CALL TO ACTION** (question to drive engagement) Rules: - Under 200 words total - Short paragraphs (1-2 sentences each) - Conversational tone - End with 3-5 relevant hashtags` |
 | 3 | **Copy to Clipboard** | Ready to paste into LinkedIn |
-| 4 | **Show Result** | Preview the post |
+| 4 | **Show Content** | Preview the post |
 
 ---
 
@@ -903,7 +906,7 @@ Every shortcut syncs across all your Apple devices via iCloud.
 
 | Step | Action | Details |
 |------|--------|---------|
-| 1 | **Receive input from Share Sheet** | Input: **Images** |
+| 1 | **ⓘ Share Sheet Setup** | Tap ⓘ (info icon) at the bottom → toggle **'Show in Share Sheet'** ON → select input type: **Images** → Done. Creates the **Shortcut Input** variable. |
 | 2 | **Choose from Menu** | Title: "What should I do?" Options: |
 | | | **Extract Text** -- pull all text from the image |
 | | | **Explain Error** -- diagnose an error message |
@@ -914,7 +917,7 @@ Every shortcut syncs across all your Apple devices via iCloud.
 | | *Explain Error* | `This is a screenshot of an error. Explain: 1) What the error means in plain English 2) Why it probably happened 3) How to fix it step by step` |
 | | *Summarize* | `Summarize the content visible in this screenshot in 3-5 bullet points.` |
 | | *Translate* | `Extract any text from this image and translate it to English.` |
-| 4 | **Show Result** | Display the analysis |
+| 4 | **Show Content** | Display the analysis |
 | 5 | **Copy to Clipboard** | For easy pasting |
 
 **How to trigger**: Take a screenshot -- tap the preview thumbnail -- Share -- "AI Screenshot Analyzer."
@@ -929,11 +932,11 @@ Every shortcut syncs across all your Apple devices via iCloud.
 
 | Step | Action | Details |
 |------|--------|---------|
-| 1 | **Take Photo** or **Receive from Share Sheet** | Capture the recipe |
+| 1 | **Take Photo** or **ⓘ Share Sheet** | Capture the recipe (if using Share Sheet: tap ⓘ → toggle **'Show in Share Sheet'** ON → select **Images**) |
 | 2 | **Use Model** | Output: **Dictionary**. Prompt: `Extract all ingredients from this recipe photo. Return a JSON dictionary where keys are grocery store categories and values are arrays of ingredients: { "Produce": ["2 tomatoes", "1 onion"], "Dairy": ["1 cup milk", "200g cheese"], "Meat": ["500g chicken breast"], "Pantry": ["2 tbsp olive oil", "1 tsp salt"], "Frozen": [...], "Bakery": [...] } Include quantities. Omit empty categories.` |
 | 3 | **Get Dictionary Value** | Iterate through each category |
-| 4 | **Repeat with Each** (category) | For each category and its items: |
-| 4a | **Repeat with Each** (item) | For each ingredient: |
+| 4 | **Repeat with Each Item** (category) | For each category and its items: |
+| 4a | **Repeat with Each Item** (item) | For each ingredient: |
 | 4b | **Add New Reminder** | Title: "[item]", List: "Grocery List", Notes: "Category: [category]" |
 | 5 | **Show Notification** | "Added [count] ingredients to your Grocery List!" |
 
@@ -951,7 +954,7 @@ Every shortcut syncs across all your Apple devices via iCloud.
 | 2 | **Choose from Menu** | "Trip type?" -- **Weekend Getaway**, **Week-long Vacation**, **Business Trip** |
 | 3 | **Use Model** | Use **ChatGPT (GPT-5)** tier for best results. Prompt: `Create a travel brief for: [destination] ([trip type]). Include: **TOP 5 PLACES TO VISIT:** [name, why it's special, best time to visit, approximate cost] **FOOD RECOMMENDATIONS:** [5 must-try dishes/restaurants, price range, dietary notes] **CULTURAL TIPS:** [5 do's and don'ts, dress code, tipping customs, greeting etiquette] **USEFUL PHRASES:** [10 essential phrases in the local language with pronunciation] **EMERGENCY INFO:** [emergency number, nearest embassy/consulate, hospital, tourist police] **BUDGET ESTIMATE:** [daily budget breakdown: accommodation, food, transport, activities] Format it cleanly with headers and bullet points.` |
 | 4 | **Create Note** | Title: "Travel Guide - [destination]", Folder: "Travel" |
-| 5 | **Show Result** | Display the travel brief |
+| 5 | **Show Content** | Display the travel brief |
 
 ---
 
@@ -968,7 +971,7 @@ Every shortcut syncs across all your Apple devices via iCloud.
 | 3 | **Choose from Menu** | "Available time?" -- **15 minutes**, **30 minutes**, **45 minutes**, **60 minutes** |
 | 4 | **Choose from Menu** | "Equipment?" -- **None (bodyweight)**, **Dumbbells**, **Full gym** |
 | 5 | **Use Model** | Prompt: `Create a workout plan based on: HEALTH DATA: Steps today: [steps], Active calories: [calories], Recent workouts: [last 7 days] WEATHER: [temperature], [conditions] TIME: [chosen duration] EQUIPMENT: [chosen equipment] Provide: **TODAY'S WORKOUT:** - Warm-up (2-3 min) - Main workout (exercises, sets, reps, rest periods) - Cool-down (2-3 min) **HYDRATION REMINDER:** How much water to drink based on weather and workout intensity **MOTIVATION:** One powerful sentence to get me moving Consider the weather (suggest indoor if bad weather), avoid muscle groups worked recently, and scale intensity based on recent activity level.` |
-| 6 | **Show Result** | Display the workout |
+| 6 | **Show Content** | Display the workout |
 | 7 | **Set Reminder** | "Drink water!" in 30 minutes |
 
 ---

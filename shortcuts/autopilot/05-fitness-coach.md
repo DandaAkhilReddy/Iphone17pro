@@ -33,7 +33,7 @@
 
    Keep it practical and encouraging. I'm in India, so consider the local climate."
 
-6. **Show Result**
+6. **Show Content**
 7. Optional: **Show Notification** — summary of workout plan
 
 ## Setup

@@ -19,7 +19,7 @@
    - No buzzwords like 'synergy', 'leverage', 'game-changer'
    - Write like a real person, not a corporate robot"
 3. **Copy to Clipboard**
-4. **Show Result**
+4. **Show Content**
 
 ## Tips
 - Post in the morning (8-10 AM IST) for maximum reach

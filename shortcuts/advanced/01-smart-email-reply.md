@@ -13,8 +13,8 @@
 
 ## Actions Flow
 
-### Action 1: Receive Input
-- Receive [Text] from Share Sheet
+### Action 1: Enable Share Sheet Input
+- Tap ⓘ (info icon) at the bottom → toggle 'Show in Share Sheet' ON → select input types → Done. This creates the **Shortcut Input** variable automatically.
 
 ### Action 2: Use Model (Analysis — On-Device)
 - Prompt: "Analyze this email. What is the sender asking? What tone are they using? List 3 possible response strategies, numbered 1-3, each in one sentence: [Shortcut Input]"
@@ -26,12 +26,12 @@
 - Options: "Strategy 1: Agree & Comply", "Strategy 2: Negotiate", "Strategy 3: Decline Politely"
 - (You can customize these after seeing what AI suggests)
 
-### Action 5: Use Model (Writing — Private Cloud Compute)
+### Action 5: Use Model (Writing — Cloud (Private Cloud Compute))
 - Prompt: "Write a professional email reply using the following strategy: [Chosen Item]. The original email was: [Shortcut Input]. Keep the reply concise, professional, and culturally appropriate for an Indian business context."
 
 ### Action 6: Copy to Clipboard
 
-### Action 7: Show Result
+### Action 7: Show Content
 - Display the generated reply
 
 ## Tips

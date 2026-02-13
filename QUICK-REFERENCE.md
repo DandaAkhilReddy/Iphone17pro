@@ -66,6 +66,19 @@
 | Location | Automation → Arrive/Leave |
 | Time | Automation → Time of Day |
 
+## Writing Tools Actions (iOS 26+)
+
+| Action | What It Does | Notes |
+|--------|-------------|-------|
+| **Rewrite Text** | Rewrites text in a chosen tone (Professional/Friendly/Concise) | Single-purpose, no prompt needed |
+| **Summarize Text** | Auto-generates a bullet-point summary | Fastest way to summarize |
+| **Proofread Text** | Fixes grammar and spelling errors | Returns corrected text |
+| **Create Key Points** | Extracts key points from text | Great for articles and emails |
+
+> These are dedicated Apple Intelligence actions -- simpler than "Use Model" for common tasks.
+
+---
+
 ## "Use Model" Output Formats
 
 | Format | Use Case | Example |
